@@ -1,1 +1,796 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10251b">
+
+<title>Gongura Family Restaurant | Madhira</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --green: #10251b;
+  --green2: #193b2a;
+  --orange: #ef923c;
+  --cream: #f8f4eb;
+  --muted: #aaa99e;
+  --card: #1b3024;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--green);
+  color: var(--cream);
+  font-family: 'DM Sans', sans-serif;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font: inherit;
+}
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: 76px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #10251bf5;
+  border-bottom: 1px solid #ffffff16;
+  backdrop-filter: blur(12px);
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  color: var(--orange);
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.logo small {
+  display: block;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--cream);
+  font-size: 8px;
+  letter-spacing: 3px;
+  text-align: center;
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+  font-size: 13px;
+}
+
+.nav-links a:hover {
+  color: var(--orange);
+}
+
+.nav-call {
+  background: var(--orange);
+  color: #172419;
+  padding: 12px 20px;
+  border-radius: 3px;
+  font-weight: 800;
+  font-size: 12px;
+}
+
+.menu-toggle {
+  display: none;
+  border: 0;
+  color: white;
+  background: none;
+  font-size: 26px;
+}
+
+.hero {
+  min-height: 620px;
+  padding: 100px 9%;
+  display: flex;
+  align-items: center;
+  background:
+    linear-gradient(90deg, #10251bf5 0%, #10251bd9 45%, #10251b30 100%),
+    url('https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=1800')
+    center/cover;
+}
+
+.hero-content {
+  max-width: 650px;
+}
+
+.eyebrow {
+  color: var(--orange);
+  font-size: 11px;
+  letter-spacing: 4px;
+  font-weight: 800;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(46px, 7vw, 76px);
+  line-height: 1.12;
+  margin-bottom: 22px;
+}
+
+.hero h1 span {
+  color: var(--orange);
+}
+
+.hero p {
+  color: #ddd9ce;
+  line-height: 1.9;
+  max-width: 480px;
+  font-size: 14px;
+  margin-bottom: 32px;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--orange);
+  color: #172419;
+  padding: 15px 24px;
+  font-weight: 800;
+  font-size: 12px;
+  border-radius: 3px;
+  transition: .25s;
+}
+
+.btn:hover {
+  background: var(--cream);
+  transform: translateY(-3px);
+}
+
+.section {
+  padding: 90px 8%;
+}
+
+.heading {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.heading h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(34px, 5vw, 48px);
+  margin-bottom: 12px;
+}
+
+.heading p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.orange {
+  color: var(--orange);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 55px;
+  align-items: center;
+}
+
+.about-img {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.about-text h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 42px;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.about-text p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 2;
+  margin-bottom: 18px;
+}
+
+.menu-section {
+  background: #0c1e15;
+}
+
+.filters {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 38px;
+}
+
+.filter-btn {
+  border: 1px solid #526353;
+  background: transparent;
+  color: var(--cream);
+  padding: 11px 17px;
+  border-radius: 3px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+  background: var(--orange);
+  color: #172419;
+  border-color: var(--orange);
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  max-width: 1050px;
+  margin: auto;
+}
+
+.menu-card {
+  background: var(--card);
+  border: 1px solid #ffffff0d;
+  padding: 22px 24px;
+  border-radius: 4px;
+  transition: .2s;
+}
+
+.menu-card:hover {
+  border-color: #ef923c77;
+  transform: translateY(-2px);
+}
+
+.menu-card h3 {
+  font-family: 'Playfair Display', serif;
+  color: var(--orange);
+  font-size: 22px;
+  margin-bottom: 17px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #ffffff18;
+}
+
+.food-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px 18px;
+}
+
+.food-item {
+  color: #eee9df;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.food-item:before {
+  content: "•";
+  color: var(--orange);
+  margin-right: 8px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.gallery img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  border-radius: 3px;
+  transition: .3s;
+}
+
+.gallery img:hover {
+  transform: scale(1.02);
+}
+
+.location-section {
+  background: #193b2a;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 35px;
+  align-items: stretch;
+}
+
+.contact-card {
+  background: #10251b;
+  padding: 35px;
+  border-radius: 4px;
+}
+
+.contact-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 25px;
+  color: var(--orange);
+  margin-bottom: 15px;
+}
+
+.contact-card p {
+  color: #d1d0c5;
+  line-height: 1.9;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+.map-frame {
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  border: 0;
+  border-radius: 4px;
+}
+
+footer {
+  text-align: center;
+  padding: 40px 20px;
+  background: #09170f;
+  border-top: 1px solid #ffffff14;
+}
+
+footer .logo {
+  display: inline-block;
+  margin-bottom: 15px;
+}
+
+footer p {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 2;
+}
+
+@media(max-width: 760px) {
+  nav {
+    padding: 0 5%;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-call {
+    display: none;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 76px;
+    left: 0;
+    width: 100%;
+    padding: 25px;
+    background: #10251b;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .nav-links.show {
+    display: flex;
+  }
+
+  .hero {
+    min-height: 570px;
+    padding: 75px 7%;
+    background-position: 60% center;
+  }
+
+  .section {
+    padding: 70px 6%;
+  }
+
+  .about-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .about-img {
+    height: 300px;
+  }
+
+  .menu-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .gallery img {
+    height: 170px;
+  }
+
+  .map-frame {
+    min-height: 280px;
+  }
+}
+
+@media(max-width: 380px) {
+  .food-list {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a href="#home" class="logo">
+    GONGURA
+    <small>FAMILY RESTAURANT</small>
+  </a>
+
+  <div class="nav-links" id="navLinks">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#menu">Our Menu</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#location">Location</a>
+  </div>
+
+  <a class="nav-call" href="tel:+919966242525">CALL US</a>
+
+  <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="eyebrow">AUTHENTIC INDIAN FLAVOURS</div>
+
+    <h1>
+      A taste of tradition.
+      <span>A love for food.</span>
+    </h1>
+
+    <p>
+      Discover the rich flavours of Indian cuisine
+      at Gongura Family Restaurant. Bringing
+      people together, one meal at a time.
+    </p>
+
+    <a href="#menu" class="btn">EXPLORE OUR MENU →</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+
+<section class="section" id="about">
+  <div class="about-grid">
+
+    <img
+      class="about-img"
+      src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=900"
+      alt="Restaurant dining atmosphere"
+    >
+
+    <div class="about-text">
+      <div class="eyebrow">WELCOME TO GONGURA</div>
+
+      <h2>
+        Where every meal
+        is a <span class="orange">celebration.</span>
+      </h2>
+
+      <p>
+        Gongura Family Restaurant brings together
+        the flavours of Indian cuisine in a welcoming
+        dining atmosphere.
+      </p>
+
+      <p>
+        From traditional favourites to delicious
+        Chinese dishes, explore a menu made for
+        every kind of food lover.
+      </p>
+
+      <a href="#location" class="btn">FIND OUR RESTAURANT</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- MENU -->
+
+<section class="section menu-section" id="menu">
+
+  <div class="heading">
+    <div class="eyebrow">EXPLORE OUR FOOD</div>
+    <h2>Our <span class="orange">Menu</span></h2>
+    <p>Discover our selection of delicious favourites.</p>
+  </div>
+
+  <div class="filters">
+    <button class="filter-btn active" onclick="filterMenu('all',this)">All</button>
+    <button class="filter-btn" onclick="filterMenu('veg',this)">Veg</button>
+    <button class="filter-btn" onclick="filterMenu('chicken',this)">Chicken</button>
+    <button class="filter-btn" onclick="filterMenu('mutton',this)">Mutton</button>
+    <button class="filter-btn" onclick="filterMenu('seafood',this)">Seafood</button>
+    <button class="filter-btn" onclick="filterMenu('chinese',this)">Chinese</button>
+  </div>
+
+  <div class="menu-grid">
+
+    <div class="menu-card" data-category="veg">
+      <h3>Veg Main Course</h3>
+      <div class="food-list">
+        <span class="food-item">Gongura Pappu</span>
+        <span class="food-item">Dal Tadka</span>
+        <span class="food-item">Tomato Dal</span>
+        <span class="food-item">Palak Dal</span>
+        <span class="food-item">Dum Aloo Curry</span>
+        <span class="food-item">Kadai Veg</span>
+        <span class="food-item">Veg Maharaja</span>
+        <span class="food-item">Veg Kurma</span>
+        <span class="food-item">Veg Kolhapuri</span>
+        <span class="food-item">Veg Chat Pat</span>
+        <span class="food-item">Veg Malai Kofta</span>
+        <span class="food-item">Mix Veg Curry</span>
+        <span class="food-item">Veg Kheema Curry</span>
+        <span class="food-item">Nizami Handi</span>
+        <span class="food-item">Veg Kofta</span>
+        <span class="food-item">Shahi Paneer</span>
+        <span class="food-item">Kadai Paneer</span>
+        <span class="food-item">Paneer Kunchan</span>
+        <span class="food-item">Palak Paneer</span>
+        <span class="food-item">Paneer Butter Masala</span>
+        <span class="food-item">Paneer Chat Pat</span>
+        <span class="food-item">Paneer Tikka Masala</span>
+        <span class="food-item">Kaju Paneer</span>
+        <span class="food-item">Punjabi Paneer</span>
+        <span class="food-item">Mutter Paneer</span>
+        <span class="food-item">Aloo Mutter</span>
+        <span class="food-item">Methi Chaman</span>
+        <span class="food-item">Gobi Mutter</span>
+        <span class="food-item">Mushroom Masala</span>
+        <span class="food-item">Kaju Capsicum Masala</span>
+        <span class="food-item">Baby Corn Butter Masala</span>
+        <span class="food-item">Kaju Tomato Curry</span>
+        <span class="food-item">Plain Palak</span>
+      </div>
+    </div>
+
+    <div class="menu-card" data-category="chicken">
+      <h3>Non-Veg Main Course</h3>
+      <div class="food-list">
+        <span class="food-item">Gongura Chicken Curry</span>
+        <span class="food-item">Andhra Chicken Curry</span>
+        <span class="food-item">Telangana Chicken Curry</span>
+        <span class="food-item">Kadai Chicken</span>
+        <span class="food-item">Punjabi Chicken</span>
+        <span class="food-item">Afgani Chicken</span>
+        <span class="food-item">Chicken Chatpat</span>
+        <span class="food-item">Chicken Roast</span>
+        <span class="food-item">Chicken Tikka Masala</span>
+        <span class="food-item">Chicken Kheema Masala</span>
+        <span class="food-item">Special Chicken Curry Bone Less</span>
+        <span class="food-item">Chicken Labadar</span>
+        <span class="food-item">Palleturi Kodi Kura</span>
+        <span class="food-item">Chicken Chettinadu Masala</span>
+        <span class="food-item">Tangdi Chicken Masala</span>
+        <span class="food-item">Tangidi Kabab Masala</span>
+        <span class="food-item">Chicken Handi</span>
+        <span class="food-item">Chicken Maharani</span>
+        <span class="food-item">Methi Chicken</span>
+        <span class="food-item">Nawabi Chicken</span>
+      </div>
+    </div>
+
+    <div class="menu-card" data-category="mutton">
+      <h3>Special Mutton</h3>
+      <div class="food-list">
+        <span class="food-item">Gongura Mutton Curry</span>
+        <span class="food-item">Telangana Mutton Curry</span>
+        <span class="food-item">Kadai Mutton Bone</span>
+        <span class="food-item">Andhra Mutton Curry</span>
+        <span class="food-item">Mutton Masala</span>
+      </div>
+    </div>
+
+    <div class="menu-card" data-category="seafood">
+      <h3>Seafood</h3>
+      <div class="food-list">
+        <span class="food-item">Chilly Fish</span>
+        <span class="food-item">Fish Manchurian</span>
+        <span class="food-item">Peppar Fish</span>
+        <span class="food-item">Fish Fry</span>
+        <span class="food-item">Fish Roast</span>
+        <span class="food-item">Ginger Fish</span>
+        <span class="food-item">Garlic Fish</span>
+        <span class="food-item">Fish 65</span>
+        <span class="food-item">Apollo Fish</span>
+        <span class="food-item">Chepa Vepudu</span>
+        <span class="food-item">Loose Prawns</span>
+        <span class="food-item">Chilly Prawns</span>
+        <span class="food-item">Peppar Prawns</span>
+        <span class="food-item">Crispy Fried Prawn</span>
+        <span class="food-item">Kaju Royyala Vepudu</span>
+        <span class="food-item">Kadai Fish</span>
+        <span class="food-item">Gongura Prawns Curry</span>
+        <span class="food-item">Prawns Iguru</span>
+        <span class="food-item">Prawns Masala</span>
+        <span class="food-item">Kadai Prawns</span>
+      </div>
+    </div>
+
+    <div class="menu-card" data-category="chinese">
+      <h3>Chinese Noodles</h3>
+      <div class="food-list">
+        <span class="food-item">Veg Soft Noodles</span>
+        <span class="food-item">Veg Singapore Noodle</span>
+        <span class="food-item">Veg Sezwan Noodles</span>
+        <span class="food-item">Egg Soft Noodles</span>
+        <span class="food-item">Egg Sezwan Noodles</span>
+        <span class="food-item">Chicken Soft Noodles</span>
+        <span class="food-item">Chicken Sezwan Noodles</span>
+        <span class="food-item">Chicken Singapore Noodles</span>
+        <span class="food-item">Prawns Soft Noodles</span>
+        <span class="food-item">Mixed Non Veg Noodles</span>
+      </div>
+    </div>
+
+    <div class="menu-card" data-category="chinese">
+      <h3>Chinese Rice</h3>
+      <div class="food-list">
+        <span class="food-item">Veg Fried Rice</span>
+        <span class="food-item">Veg Sezwan Fried Rice</span>
+        <span class="food-item">Veg Manchurian Fried Rice</span>
+        <span class="food-item">Mushroom Fried Rice</span>
+        <span class="food-item">Veg Corn Fried Rice</span>
+        <span class="food-item">Jeera Rice</span>
+        <span class="food-item">Egg Fried Rice</span>
+        <span class="food-item">Egg Sezwan Fried Rice</span>
+        <span class="food-item">Chicken Fried Rice</span>
+        <span class="food-item">Chicken Sezwan Fried Rice</span>
+        <span class="food-item">Special Chicken Fried Rice</span>
+        <span class="food-item">Prawns Fried Rice</span>
+        <span class="food-item">Mixed Non Veg Fried Rice</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- GALLERY -->
+
+<section class="section" id="gallery">
+  <div class="heading">
+    <div class="eyebrow">FOOD & HOSPITALITY</div>
+    <h2>A feast for the <span class="orange">senses.</span></h2>
+    <p>Explore the flavours and atmosphere of Gongura.</p>
+  </div>
+
+  <div class="gallery">
+    <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=700" alt="Indian curry">
+    <img src="https://images.unsplash.com/photo-1563379091339-03246963d96c?w=700" alt="Biryani">
+    <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=700" alt="Indian food">
+    <img src="https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=700" alt="Indian starter">
+    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=700" alt="Restaurant interior">
+    <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=700" alt="Restaurant dining">
+  </div>
+</section>
+
+<!-- LOCATION -->
+
+<section class="section location-section" id="location">
+  <div class="heading">
+    <div class="eyebrow">COME VISIT US</div>
+    <h2>Find <span class="orange">Gongura.</span></h2>
+    <p>We look forward to welcoming you.</p>
+  </div>
+
+  <div class="contact-grid">
+
+    <div class="contact-card">
+      <h3>Visit Our Restaurant</h3>
+
+      <p>
+        Opp. Venkateswara Swamy Temple,<br>
+        Wyra Road,<br>
+        Madhira, Telangana, India.
+      </p>
+
+      <h3>Contact Us</h3>
+
+      <p>99662 42525</p>
+
+      <a href="tel:+919966242525" class="btn">
+        CALL RESTAURANT
+      </a>
+
+      <br><br>
+
+      <a
+        href="https://www.google.com/maps/search/?api=1&query=Gongura+Family+Restaurant+Madhira+Telangana"
+        target="_blank"
+        rel="noopener"
+        class="btn"
+      >
+        GET DIRECTIONS →
+      </a>
+    </div>
+
+    <iframe
+      class="map-frame"
+      src="https://maps.google.com/maps?q=Gongura%20Family%20Restaurant%20Madhira%20Telangana&t=&z=15&ie=UTF8&iwloc=&output=embed"
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      title="Gongura Family Restaurant location">
+    </iframe>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+  <a href="#home" class="logo">GONGURA</a>
+  <p>FAMILY RESTAURANT · MADHIRA</p>
+  <p>Authentic flavours. Memorable moments.</p>
+  <p style="margin-top:15px;">© 2026 Gongura Family Restaurant.</p>
+</footer>
+
+<script>
+function toggleMenu() {
+  document.getElementById('navLinks').classList.toggle('show');
+}
+
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', () => {
+    document.getElementById('navLinks').classList.remove('show');
+  });
+});
+
+function filterMenu(category, button) {
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.classList.remove('active');
+  });
+
+  button.classList.add('active');
+
+  document.querySelectorAll('.menu-card').forEach(card => {
+    const matches =
+      category === 'all' ||
+      card.dataset.category === category;
+
+    card.classList.toggle('hidden', !matches);
+  });
+}
+</script>
+
+</body>
+      </html>
+
